@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BatteryTracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+  </script>
+</head>
+<body>
+  <div class="bg"><div class="bg-orb a"></div><div class="bg-orb b"></div><div class="bg-grid"></div></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect x="4" y="9" width="21" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="26" y="13" width="2.6" height="6" rx="1.2" fill="currentColor"/><rect x="7.2" y="12.2" width="9" height="7.6" rx="1.6" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <h1>BatteryTracker</h1>
+        <p id="subtitle">Cihazlar aranıyor…</p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="pill" id="lowest" hidden></div>
+      <button class="icon-btn" id="refresh" title="Şimdi yenile" aria-label="Şimdi yenile">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="open-settings" title="Ayarlar" aria-label="Ayarlar">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid" id="grid"></section>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-ring"></div>
+      <h2>Bağlı cihaz yok</h2>
+      <p>Bluetooth kulaklığını, PS4 kolunu ya da Logitech alıcını bağla; burada otomatik görünecek.</p>
+    </div>
+  </main>
+
+  <footer class="foot"><span id="updated">—</span></footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Ayarlar</h2>
+      <button class="icon-btn" id="close-settings" aria-label="Kapat">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="setting">
+      <div class="setting-row">
+        <label for="threshold">Düşük pil uyarısı</label>
+        <output id="threshold-out">%20</output>
+      </div>
+      <input type="range" id="threshold" min="5" max="50" step="5" value="20">
+      <p class="hint">Bir cihaz bu seviyeye düşünce Windows bildirimi gelir.</p>
+    </div>
+
+    <div class="setting">
+      <div class="setting-row">
+        <label for="autostart">Windows ile başlat</label>
+        <label class="switch"><input type="checkbox" id="autostart"><span></span></label>
+      </div>
+      <p class="hint">Açılışta tepside sessizce başlar.</p>
+    </div>
+
+    <div class="setting">
+      <label>3D modeller</label>
+      <p class="hint">Gerçekçi modeller için <b>.glb</b> dosyalarını Models klasörüne şu adlarla koy, uygulama anında yükler:</p>
+      <ul class="files">
+        <li><code>g305.glb</code><span>Logitech G305</span></li>
+        <li><code>jbl-tune510bt.glb</code><span>JBL Tune 510BT</span></li>
+        <li><code>ps4-controller.glb</code><span>PS4 kolu</span></li>
+      </ul>
+      <button class="btn" id="open-models">Models klasörünü aç</button>
+      <p class="hint mono" id="models-dir"></p>
+    </div>
+  </aside>
+
+  <template id="card-tpl">
+    <article class="card">
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="floor"></div>
+        <canvas></canvas>
+        <div class="chips">
+          <span class="chip source"></span>
+          <span class="chip status"></span>
+        </div>
+        <button class="model-hint" hidden>
+          <svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Zm0 0v18M3 7.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span></span>
+        </button>
+        <div class="loading" hidden></div>
+      </div>
+      <div class="info">
+        <div class="meta">
+          <h3 class="name"></h3>
+          <p class="sub"></p>
+        </div>
+        <div class="pct"><span class="num"></span><span class="unit">%</span></div>
+      </div>
+      <div class="bar"></div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

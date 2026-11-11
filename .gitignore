@@ -1,0 +1,28 @@
+# Derleme çıktıları
+bin/
+obj/
+dist/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# IDE / kullanıcıya özel
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.claude/
+
+# 3D modeller: üçüncü taraf lisanslı olabilir, repoya girmez
+Models/
+*.glb
+*.gltf
+
+# Çalışma zamanı / geçici
+*.log
+dump.txt
+devices.json
+Thumbs.db
+desktop.ini
