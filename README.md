@@ -89,7 +89,7 @@ wwwroot/        arayüz (HTML/CSS + Three.js), exe'ye gömülür
 
 ## Bilinen sınırlamalar
 
-- PS4 kolu pili 9–12 kaba kademeyle bildirir, bu yüzden yüzde yaklaşıktır (`~` ile gösterilir). Kablo takıp çıkarırken oluşan tek kademelik zıplamalar filtrelenir.
+- PS4 kolu pili 10'luk kaba kademelerle bildirir, bu yüzden yüzde yaklaşıktır (`~` ile gösterilir). Kablo takıp çıkarırken oluşan tek kademelik zıplamalar filtrelenir.
 - Bluetooth'ta kol kısa modda ise uygulama onu geniş moda geçirir (Steam ve DS4Windows da aynısını yapar). Bazı eski DirectInput oyunları bu modda kolu görmeyebilir; kolu kapatıp açmak eski moda döndürür.
 - Aynı anda iki PS4 kolu bağlanırsa tek satırda görünür.
 - Pil bilgisi yayınlamayan Bluetooth cihazların pili okunamaz.

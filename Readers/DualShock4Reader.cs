@@ -99,9 +99,11 @@ public sealed class DualShock4Reader(bool allowBtExtendedMode) : IBatteryReader
             _lastRaw = st;
             Log.Write($"DS4 ham: status=0x{st:X2} kademe={raw} kablo={cable} {(bt ? "BT" : "USB")} -> gösterilen kademe={level}");
         }
-        // DS4Windows ile aynı ölçek: kablodayken 0-11 (11 = dolu), pildeyken 0-8.
-        int pct = Math.Min(100, level * 100 / (cable ? 11 : 8));
-        bool charging = cable && level < 11;
+        // Linux hid-playstation ile aynı ölçek: iki modda da 0-10, kablodayken 10 ve üstü = dolu.
+        // (Eski DS4Windows ölçeği - kabloda 0-11, pilde 0-8 - bu kolda kabloyu çekince %72 -> %100
+        // sıçramasına yol açıyordu; kol pildeyken 9-10 bildiriyor.)
+        int pct = Math.Min(10, level) * 10;
+        bool charging = cable && level < 10;
         return new BatteryInfo(Key(dev, bt), Label(bt), DeviceKind.Controller, pct, charging, true,
             bt ? "Bluetooth" : "USB", Approximate: true, Note: cable && !charging ? "Dolu" : null);
     }
