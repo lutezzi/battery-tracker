@@ -1,4 +1,4 @@
-# BatteryTracker
+# BatteryTracker.
 
 Kablosuz cihazlarının (kulaklık, oyun kolu, mouse) pilini 3D modellerle gösteren, sistem tepsisinde çalışan Windows uygulaması.
 
