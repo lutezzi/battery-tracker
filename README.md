@@ -1,6 +1,5 @@
 # BatteryTracker
 
-
 Kablosuz cihazlarının (kulaklık, oyun kolu, mouse) pilini 3D modellerle gösteren, sistem tepsisinde çalışan Windows uygulaması.
 
 > **English:** A Windows tray app that shows the battery level of your wireless devices (Bluetooth headsets, PS4 controllers, Logitech mice) in a dark UI with 3D device models. Built with C# / .NET 9, WebView2 and Three.js. The UI is in Turkish.
